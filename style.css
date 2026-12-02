@@ -157,3 +157,72 @@ button:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a5a1d; }
   #pos { font-size: 46px; }
   h1 { font-size: 34px; }
 }
+
+/* ---------- touch controls (phones / tablets) ---------- */
+#game { touch-action: none; }
+#touch { display: none; -webkit-touch-callout: none; -webkit-user-select: none; }
+body.touch #touch { display: block; }
+body.touch #speed-box { display: none; }
+body.touch #minimap { top: 104px; bottom: auto; left: 12px; width: 110px; height: 110px; }
+
+#steer-pad {
+  position: fixed; left: 0; bottom: 0; width: 48vw; height: 55vh;
+  touch-action: none;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 0 calc(3vw + env(safe-area-inset-left)) 5vh;
+}
+.arrow, .tbtn {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 3px solid #e9c46a;
+  background: rgba(15, 45, 46, 0.55); color: #fdf6e3;
+  font-weight: bold; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+  user-select: none; -webkit-user-select: none; touch-action: none;
+  pointer-events: none;
+}
+.arrow { width: 84px; height: 84px; font-size: 34px; }
+.tbtn { position: fixed; pointer-events: auto; }
+.arrow.on, .tbtn.on { background: rgba(233, 196, 106, 0.8); color: #3b1d0e; }
+#drift-btn { right: calc(4vw + env(safe-area-inset-right)); bottom: 7vh; width: 104px; height: 104px; font-size: 19px; }
+#brake-btn { right: calc(4vw + 120px + env(safe-area-inset-right)); bottom: 4vh; width: 76px; height: 76px; font-size: 14px; }
+#restart-btn { right: 16px; top: 124px; width: 46px; height: 46px; font-size: 24px; }
+#drift-btn.t0 { border-color: #fff3b0; box-shadow: 0 0 14px #fff3b0; }
+#drift-btn.t1 { border-color: #3fa9ff; box-shadow: 0 0 18px #3fa9ff; }
+#drift-btn.t2 { border-color: #ff8c1a; box-shadow: 0 0 22px #ff8c1a; }
+
+/* title screen: show the touch instructions on touch devices */
+.touch-hint, .tp { display: none; }
+@media (pointer: coarse) {
+  .controls, .kb { display: none; }
+  .touch-hint { display: block; font-size: 14px; line-height: 1.45; color: #f3e9d2; }
+  .tp { display: inline; }
+}
+
+/* short landscape phone screens */
+.overlay { overflow-y: auto; }
+@media (max-height: 520px) {
+  .panel { padding: 16px 22px; }
+  .panel.arch { border-radius: 18px; padding-top: 18px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 24px; margin-bottom: 8px; }
+  .blurb { display: none; }
+  .subtitle { margin-bottom: 8px; }
+  #results-list li { padding: 4px 10px; font-size: 15px; }
+  #message { font-size: 48px; }
+  #message.count, #message.go { font-size: 80px; }
+  #lap { font-size: 26px; }
+  #pos { font-size: 44px; }
+  .hud-panel { padding: 6px 10px; }
+  body.touch #minimap { top: 102px; width: 96px; height: 96px; }
+  body.touch #restart-btn { top: 104px; }
+  .arrow { width: 72px; height: 72px; }
+}
+
+/* ask phone players to turn sideways */
+#rotate {
+  display: none; position: fixed; inset: 0; z-index: 20;
+  align-items: center; justify-content: center; text-align: center;
+  background: #0f2d2e; color: #e9c46a; font-size: 22px; line-height: 1.6; padding: 30px;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #rotate { display: flex; }
+}

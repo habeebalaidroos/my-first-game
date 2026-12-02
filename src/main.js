@@ -6,11 +6,15 @@ import { Kart, BASE_MAX } from './kart.js';
 import { Hud } from './hud.js';
 import { Sound } from './sound.js';
 import { STREETS } from './oldcity.js';
+import { TouchControls } from './touch.js';
+
+// Phones and tablets get a lighter render budget.
+const MOBILE = window.matchMedia('(pointer: coarse)').matches;
 
 // ---------- renderer, scene, lights ----------
 const canvas = document.getElementById('game');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, MOBILE ? 1.25 : 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -25,7 +29,7 @@ const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerH
 scene.add(new THREE.HemisphereLight('#fff1d6', '#8c6b4f', 1.3));
 const sun = new THREE.DirectionalLight('#ffe0b0', 2.6);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 320 });
 sun.shadow.bias = -0.0005;
 sun.shadow.normalBias = 0.05;
@@ -99,16 +103,25 @@ window.addEventListener('blur', () => keys.clear());
 document.getElementById('start-btn').addEventListener('click', startRace);
 document.getElementById('again-btn').addEventListener('click', startRace);
 
+const touch = new TouchControls({ onRestart: () => { if (game.state !== 'title') startRace(); } });
+
 const IDLE = { throttle: 0, steer: 0, drift: false };
 function playerInput() {
   const up = keys.has('ArrowUp') || keys.has('KeyW');
   const down = keys.has('ArrowDown') || keys.has('KeyS');
   const left = keys.has('ArrowLeft') || keys.has('KeyA');
   const right = keys.has('ArrowRight') || keys.has('KeyD');
+  let throttle = (up ? 1 : 0) - (down ? 1 : 0);
+  let steer = (right ? 1 : 0) - (left ? 1 : 0);
+  if (touch.enabled) {
+    if (touch.brake) throttle = -1;
+    else if (throttle === 0) throttle = 1;      // auto-accelerate on touch screens
+    if (steer === 0) steer = touch.steer;
+  }
   return {
-    throttle: (up ? 1 : 0) - (down ? 1 : 0),
-    steer: (right ? 1 : 0) - (left ? 1 : 0),
-    drift: keys.has('Space') || keys.has('ShiftLeft') || keys.has('ShiftRight'),
+    throttle,
+    steer,
+    drift: keys.has('Space') || keys.has('ShiftLeft') || keys.has('ShiftRight') || touch.drift,
   };
 }
 
@@ -180,8 +193,18 @@ function collideObstacles(k) {
     const d = Math.sqrt(d2), nx = dx / d, nz = dz / d;
     k.pos.x = o.x + nx * min;
     k.pos.z = o.z + nz * min;
-    const into = -(Math.sin(k.heading) * nx + Math.cos(k.heading) * nz) * Math.sign(k.speed || 1);
-    if (into > 0) { k.speed *= 1 - 0.7 * into; k.bump = 0.25; }
+    const fx = Math.sin(k.heading), fz = Math.cos(k.heading);
+    const dot = fx * nx + fz * nz;
+    const into = -dot * Math.sign(k.speed || 1);
+    if (into <= 0) continue;
+    k.bump = 0.25;
+    if (into > 0.6 && k.speed > 4) k.speed = -Math.min(6, k.speed * 0.25);   // head-on: bounce back
+    else k.speed *= 1 - 0.5 * into;
+    // Every obstacle sits at the roadside, so turn the kart toward "forward and in toward
+    // the middle of the road". That way nobody gets pinned against a pillar or a parked auto.
+    const s = track.samples[k.idx], side = Math.sign(k.lateral || 1);
+    const ex = s.tan.x - s.right.x * side * 0.7, ez = s.tan.z - s.right.z * side * 0.7;
+    k.heading += wrapAngle(Math.atan2(ex, ez) - k.heading) * 0.3;
   }
 }
 
@@ -298,6 +321,7 @@ function update(dt, t) {
   hud.update({ player, rank: order.indexOf(player) + 1, total: karts.length, raceTime: game.raceTime, wrongWay });
   hud.drawMinimap(karts);
   hud.setStreet(STREETS[s.street]);
+  if (touch.enabled) touch.setDriftTier(player.driftTier, player.drifting !== 0);
   sound.setEngine(player.speed, player.boost > 0, !player.finished);
 
   if (game.playerDone) {

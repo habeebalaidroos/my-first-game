@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>Charminar Kart: Old City Grand Prix</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -28,7 +30,15 @@
     </div>
     <div id="street"><div id="street-name"></div><div id="street-sub"></div></div>
     <div id="wrong-way" class="hidden">WRONG WAY!</div>
+    <div id="touch">
+      <div id="steer-pad"><span class="arrow l">&#9664;</span><span class="arrow r">&#9654;</span></div>
+      <div id="brake-btn" class="tbtn">BRAKE</div>
+      <div id="drift-btn" class="tbtn">DRIFT</div>
+      <div id="restart-btn" class="tbtn">&#8635;</div>
+    </div>
   </div>
+
+  <div id="rotate"><div>&#128241;&#8635;<br>Turn your phone sideways to race</div></div>
 
   <div id="message"></div>
 
@@ -49,7 +59,9 @@
           <span class="blue">blue</span> then <span class="orange">orange</span> mini-turbo</td></tr>
         <tr><td><kbd>R</kbd> &nbsp; <kbd>M</kbd></td><td>Restart &nbsp;&middot;&nbsp; Mute</td></tr>
       </table>
-      <button id="start-btn">Press Enter to race</button>
+      <p class="touch-hint">On a phone: slide your thumb on the <b>left</b> to steer. The kart
+        accelerates by itself. Hold <b>DRIFT</b> while turning for a mini-turbo, <b>BRAKE</b> to slow down.</p>
+      <button id="start-btn"><span class="kb">Press Enter to race</span><span class="tp">Tap to race</span></button>
     </div>
   </div>
 
@@ -58,7 +70,7 @@
     <div class="panel">
       <h2 id="results-title">Finished!</h2>
       <ol id="results-list"></ol>
-      <button id="again-btn">Race again (Enter)</button>
+      <button id="again-btn"><span class="kb">Race again (Enter)</span><span class="tp">Race again</span></button>
     </div>
   </div>
 

@@ -36,6 +36,10 @@ An internet connection is needed on first load, because three.js comes from a CD
 | R | Restart race |
 | M | Mute |
 
+**On a phone or tablet** (turn it sideways): slide your thumb on the left half of the screen
+to steer. The kart accelerates by itself. Hold **DRIFT** while turning for a mini-turbo (the
+button glows blue, then orange), hold **BRAKE** to slow down or reverse, and ↻ restarts.
+
 Orange chevron pads on the road give a speed boost. The pavement slows you down, and
 parked autos and the Charminar's pillars are solid.
 
