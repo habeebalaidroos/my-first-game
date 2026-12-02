@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charminar Kart: Old City Grand Prix</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- In-race HUD -->
+  <div id="hud" class="hidden">
+    <div id="lap-box" class="hud-panel">
+      <div class="label">LAP</div>
+      <div id="lap">1/3</div>
+      <div id="time">0:00.00</div>
+    </div>
+    <div id="pos-box" class="hud-panel">
+      <span id="pos">5</span><span id="pos-suffix">th</span>
+      <div class="label" id="pos-of">of 5</div>
+    </div>
+    <canvas id="minimap" width="200" height="200"></canvas>
+    <div id="speed-box" class="hud-panel">
+      <span id="speed">0</span><span class="unit">km/h</span>
+      <div id="drift-meter"><div id="drift-fill"></div></div>
+    </div>
+    <div id="street"><div id="street-name"></div><div id="street-sub"></div></div>
+    <div id="wrong-way" class="hidden">WRONG WAY!</div>
+  </div>
+
+  <div id="message"></div>
+
+  <!-- Title screen -->
+  <div id="title" class="overlay">
+    <div class="panel arch">
+      <h1>Charminar Kart</h1>
+      <p class="subtitle">Old City Grand Prix &middot; Hyderabad</p>
+      <p class="blurb">Three laps of the real Purana Shehar: down Patthergatti, under the kaman at
+        Gulzar Houz and through the Charminar, past Mecca Masjid and Chowmahalla Palace, round
+        Shah Gunj and Mehboob Chowk, and back along High Court Road by the Musi. Beat Nawab Sahab,
+        Biryani Bhai, Irani Chai and Auto Anna to the line.</p>
+      <table class="controls">
+        <tr><td><kbd>&uarr;</kbd> <kbd>W</kbd></td><td>Accelerate</td></tr>
+        <tr><td><kbd>&darr;</kbd> <kbd>S</kbd></td><td>Brake / reverse</td></tr>
+        <tr><td><kbd>&larr;</kbd><kbd>&rarr;</kbd> <kbd>A</kbd><kbd>D</kbd></td><td>Steer</td></tr>
+        <tr><td><kbd>Space</kbd> / <kbd>Shift</kbd></td><td>Hold while turning to drift. Hold longer for a
+          <span class="blue">blue</span> then <span class="orange">orange</span> mini-turbo</td></tr>
+        <tr><td><kbd>R</kbd> &nbsp; <kbd>M</kbd></td><td>Restart &nbsp;&middot;&nbsp; Mute</td></tr>
+      </table>
+      <button id="start-btn">Press Enter to race</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="results" class="overlay hidden">
+    <div class="panel">
+      <h2 id="results-title">Finished!</h2>
+      <ol id="results-list"></ol>
+      <button id="again-btn">Race again (Enter)</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

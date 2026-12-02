@@ -1,0 +1,159 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1b1410;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fdf6e3;
+  user-select: none;
+}
+
+#game { display: block; width: 100vw; height: 100vh; }
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+.hud-panel {
+  position: fixed;
+  background: rgba(15, 45, 46, 0.72);
+  border: 2px solid #e9c46a;
+  border-radius: 12px;
+  padding: 8px 14px;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.label { font-size: 13px; letter-spacing: 2px; color: #e9c46a; }
+
+#lap-box { top: 16px; left: 16px; min-width: 130px; }
+#lap { font-size: 34px; font-weight: bold; line-height: 1.1; }
+#time { font-size: 18px; font-variant-numeric: tabular-nums; }
+
+#pos-box { top: 16px; right: 16px; text-align: center; min-width: 110px; }
+#pos { font-size: 64px; font-weight: bold; line-height: 1; }
+#pos-suffix { font-size: 26px; font-weight: bold; vertical-align: top; }
+
+#minimap {
+  position: fixed;
+  bottom: 16px; left: 16px;
+  width: 200px; height: 200px;
+  background: rgba(15, 45, 46, 0.6);
+  border: 2px solid #e9c46a;
+  border-radius: 50%;
+}
+
+#speed-box { bottom: 16px; right: 16px; text-align: right; min-width: 160px; }
+#speed { font-size: 44px; font-weight: bold; font-variant-numeric: tabular-nums; }
+.unit { font-size: 16px; margin-left: 6px; color: #e9c46a; }
+#drift-meter {
+  height: 8px; margin-top: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px; overflow: hidden;
+  visibility: hidden;
+}
+#drift-meter.on { visibility: visible; }
+#drift-fill { height: 100%; width: 0; background: #fff3b0; transition: background 0.15s; }
+#drift-fill.blue { background: #3fa9ff; }
+#drift-fill.orange { background: #ff8c1a; }
+
+#street {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  text-align: center; padding: 6px 22px 8px;
+  background: #1f6b3a; border: 3px solid #fff; border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  max-width: 60vw;
+}
+#street-name { font-size: 24px; font-weight: bold; letter-spacing: 1px; }
+#street-sub { font-size: 13px; color: #d7f0dc; }
+#street.fresh { animation: street-in 0.5s ease-out; }
+@keyframes street-in {
+  0% { transform: translate(-50%, -30px); opacity: 0; }
+  100% { transform: translate(-50%, 0); opacity: 1; }
+}
+@media (max-width: 700px) { #street-name { font-size: 17px; } #street-sub { display: none; } }
+
+#wrong-way {
+  position: fixed; top: 22%; left: 50%; transform: translateX(-50%);
+  font-size: 40px; font-weight: bold; color: #ff4d4d;
+  text-shadow: 0 3px 0 #000;
+  animation: blink 0.6s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- centre messages (countdown, lap, finish) ---------- */
+#message {
+  position: fixed; top: 38%; left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 72px; font-weight: bold; white-space: nowrap;
+  color: #fdf6e3;
+  text-shadow: 0 4px 0 #8a2b1d, 0 8px 18px rgba(0, 0, 0, 0.5);
+  pointer-events: none; opacity: 0;
+}
+#message.show { animation: pop 0.35s ease-out forwards; }
+#message.count { font-size: 120px; }
+#message.go { color: #ffd166; font-size: 110px; }
+@keyframes pop {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  70% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ---------- overlays ---------- */
+.overlay {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 5, 0.15), rgba(20, 10, 5, 0.55));
+}
+.panel {
+  width: min(560px, 92vw);
+  background: rgba(15, 45, 46, 0.9);
+  border: 3px solid #e9c46a;
+  border-radius: 18px;
+  padding: 28px 34px 26px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.panel.arch { border-radius: 280px 280px 18px 18px / 130px 130px 18px 18px; padding-top: 56px; }
+h1 { margin: 0; font-size: 46px; color: #e9c46a; letter-spacing: 1px; text-shadow: 0 3px 0 #6b2416; }
+h2 { margin: 0 0 14px; font-size: 34px; color: #e9c46a; }
+.subtitle { margin: 4px 0 14px; letter-spacing: 3px; text-transform: uppercase; font-size: 13px; color: #a9d6cf; }
+.blurb { font-size: 15px; line-height: 1.45; color: #f3e9d2; }
+
+.controls { margin: 14px auto 18px; border-collapse: collapse; font-size: 14px; text-align: left; }
+.controls td { padding: 4px 8px; vertical-align: top; }
+.controls td:first-child { white-space: nowrap; text-align: right; }
+kbd {
+  display: inline-block; min-width: 24px; padding: 1px 6px; margin: 0 1px;
+  border: 1px solid #e9c46a; border-bottom-width: 3px; border-radius: 5px;
+  background: #0b2223; font-family: inherit; font-size: 13px; text-align: center;
+}
+.blue { color: #6cc0ff; font-weight: bold; }
+.orange { color: #ffa040; font-weight: bold; }
+
+button {
+  font: inherit; font-size: 20px; font-weight: bold;
+  padding: 12px 28px; border: none; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(#ffd166, #e9a23b); color: #3b1d0e;
+  box-shadow: 0 4px 0 #8a5a1d;
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a5a1d; }
+
+#results-list { list-style: none; counter-reset: place; padding: 0; margin: 0 0 20px; text-align: left; }
+#results-list li {
+  counter-increment: place;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; margin: 4px 0; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06); font-size: 18px;
+}
+#results-list li::before { content: counter(place) "."; width: 24px; color: #e9c46a; font-weight: bold; }
+#results-list li.me { background: rgba(233, 196, 106, 0.25); font-weight: bold; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
+#results-list .name { flex: 1; }
+#results-list .t { font-variant-numeric: tabular-nums; color: #cfe6e2; }
+
+@media (max-width: 700px) {
+  #minimap { width: 130px; height: 130px; }
+  #pos { font-size: 46px; }
+  h1 { font-size: 34px; }
+}
